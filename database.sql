@@ -84,3 +84,6 @@ update deliveries
 set delivery_date = '2027-12-12'
 where id = 3
 
+
+delete from deliveries
+where id = 3
