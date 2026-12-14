@@ -14,11 +14,15 @@ create table deliveries(
     order_redference varchar(100),
     description text,
     amount decimal(8, 2),
-    status ENUM('pending', 'delivred'),
+    status ENUM('pending', 'delivered'),
     delivery_date date,
     courier_id INT NOT NULL
 
 )
+ALTER TABLE deliveries
+MODIFY status ENUM('pending', 'delivered');
+
+
 
 insert into couriers(name, phone, vehicle_type, description) VALUE
 ('Ahmed Ali', '0612345678', 'motorcycle', 'Experienced courier'),
@@ -28,7 +32,7 @@ insert into couriers(name, phone, vehicle_type, description) VALUE
 ('Mehdi Said', '0656789012', 'motorcycle', 'City courier'),
 ('Anas Rami', '0667890123', 'car', 'Professional driver');
 
-select * from couriers
+select * from couriers;
 
 
 insert into deliveries(order_redference, description, amount, status, delivery_date, courier_id) VALUE
@@ -41,7 +45,7 @@ insert into deliveries(order_redference, description, amount, status, delivery_d
 
 ('CMD007', 'Shoes', 450.00, 'delivered', '2026-02-02', 1),
 ('CMD008', 'Watch', 650.00, 'pending', '2026-02-05', 2),
-('CMD009', 'Kitchen tools', 320.00, 'delivered', '2026-02-09', 3),
+('CMD009 ', 'Kitchen tools', 320.00, 'delivered', '2026-02-09', 3),
 ('CMD010', 'Laptop', 5500.00, 'delivered', '2026-02-12', 4),
 ('CMD011', 'Toys', 150.00, 'pending', '2026-02-17', 5),
 ('CMD012', 'Headphones', 850.00, 'delivered', '2026-02-22', 6),
@@ -66,3 +70,17 @@ insert into deliveries(order_redference, description, amount, status, delivery_d
 ('CMD028', 'Washing machine', 2800.00, 'delivered', '2026-05-18', 4),
 ('CMD029', 'Sports shoes', 480.00, 'pending', '2026-05-23', 5),
 ('CMD030', 'Gaming console', 3900.00, 'delivered', '2026-05-29', 6);
+
+select * from deliveries
+inner join couriers
+on couriers.id = deliveries.courier_id
+
+
+update deliveries
+set amount = 300
+where id = 3
+
+update deliveries
+set delivery_date = '2027-12-12'
+where id = 3
+
