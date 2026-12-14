@@ -126,5 +126,37 @@ on couriers.id = deliveries.courier_id
 order by amount desc
 limit 10
 
+select status, count(*)
+from deliveries
+inner join couriers
+on couriers.id = deliveries.courier_id
+where status = 'delivered'
+
+select status, count(*)
+from deliveries
+inner join couriers
+on couriers.id = deliveries.courier_id
+where status = 'pending'
+
+select status, avg(amount)
+from deliveries
+inner join couriers
+on couriers.id = deliveries.courier_id
+where status = 'delivered'
+
+select deliveries.order_redference, amount
+from deliveries
+inner join couriers
+on couriers.id = deliveries.courier_id
+where amount = (
+    select min(amount)
+    from deliveries
+    )
+
+select deliveries.status , count(*)
+from deliveries
+inner join couriers
+on couriers.id = deliveries.courier_id
+where status = 'delivered' and delivery_date between '2026-01-05' and '2026-02-22'
 
 
