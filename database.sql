@@ -87,3 +87,44 @@ where id = 3
 
 delete from deliveries
 where id = 3
+
+
+select * from deliveries
+inner join couriers
+on couriers.id = deliveries.courier_id
+where  status = 'delivered'
+
+
+select * from deliveries
+inner join couriers
+on couriers.id = deliveries.courier_id
+where amount >= 500
+
+select * from deliveries
+inner join couriers
+on couriers.id = deliveries.courier_id = couriers.id
+where delivery_date between '2026-01-05' and '2026-02-22'
+
+select * from deliveries
+inner join couriers
+on couriers.id = deliveries.courier_id
+where name = 'Ahmed Ali'
+
+select * from deliveries
+inner join couriers
+on couriers.id = deliveries.courier_id
+where name like 'A%'
+
+select * from deliveries
+inner join couriers
+on couriers.id = deliveries.courier_id
+order by delivery_date asc
+
+select * from deliveries
+inner join couriers
+on couriers.id = deliveries.courier_id
+order by amount desc
+limit 10
+
+
+
