@@ -1,6 +1,10 @@
-# script SQL complet (database.sql)
+# 🚚 Delivery_data — SQL : Insertion et manipulation des données
 
-### 1. Création de la base de données et des tables
+---
+
+## 1. Création de la base de données et des tables
+
+```sql
 -- Création de la base de données
 create database Delivery;
 -- Sélection de la base à utiliser
@@ -29,8 +33,13 @@ create table deliveries(
 -- Modification de la colonne status (valeurs autorisées : pending / delivered)
 ALTER TABLE deliveries
 MODIFY status ENUM('pending', 'delivered');
+```
 
-### 2. Insertion des données
+---
+
+## 2. Insertion des données
+
+```sql
 -- Insertion des 6 livreurs
 insert into couriers(name, phone, vehicle_type, description) VALUE
 ('Ahmed Ali', '0612345678', 'motorcycle', 'Experienced courier'),
@@ -75,92 +84,125 @@ insert into deliveries(order_redference, description, amount, status, delivery_d
 ('CMD028', 'Washing machine', 2800.00, 'delivered', '2026-05-18', 4),
 ('CMD029', 'Sports shoes', 480.00, 'pending', '2026-05-23', 5),
 ('CMD030', 'Gaming console', 3900.00, 'delivered', '2026-05-29', 6);
+```
 
-### 3. Requêtes de manipulation et d'analyse
--- Afficher toutes les livraisons avec les informations du livreur
+---
+
+## 3. Requêtes de manipulation et d'analyse
+
+### Afficher toutes les livraisons avec les informations du livreur
+```sql
 select * from deliveries
 inner join couriers
 on couriers.id = deliveries.courier_id;
+```
 
--- Modifier le montant
+### Modifier le montant
+```sql
 update deliveries
 set amount = 300
 where id = 3;
+```
 
--- Modifier la date
+### Modifier la date
+```sql
 update deliveries
 set delivery_date = '2027-12-12'
 where id = 3;
+```
 
--- Supprimer la livraison
+### Supprimer la livraison
+```sql
 delete from deliveries
 where id = 3;
+```
 
--- Afficher uniquement les livraisons effectuées
+### Afficher uniquement les livraisons effectuées
+```sql
 select * from deliveries
 inner join couriers
 on couriers.id = deliveries.courier_id
 where status = 'delivered';
+```
 
--- Afficher les livraisons dont le montant est supérieur ou égal à 500
+### Afficher les livraisons dont le montant est supérieur ou égal à 500
+```sql
 select * from deliveries
 inner join couriers
 on couriers.id = deliveries.courier_id
 where amount >= 500;
+```
 
--- Afficher les livraisons entre deux dates
+### Afficher les livraisons entre deux dates
+```sql
 select * from deliveries
 inner join couriers
 on couriers.id = deliveries.courier_id
 where delivery_date between '2026-01-05' and '2026-02-22';
+```
 
--- Afficher les livraisons d'un livreur précis (Ahmed Ali)
+### Afficher les livraisons d'un livreur précis (Ahmed Ali)
+```sql
 select * from deliveries
 inner join couriers
 on couriers.id = deliveries.courier_id
 where name = 'Ahmed Ali';
+```
 
--- Afficher les livraisons des livreurs dont le nom commence par la lettre A
+### Afficher les livraisons des livreurs dont le nom commence par la lettre A
+```sql
 select * from deliveries
 inner join couriers
 on couriers.id = deliveries.courier_id
 where name like 'A%';
+```
 
--- Afficher les livraisons triées par date (de la plus ancienne à la plus récente)
+### Afficher les livraisons triées par date (de la plus ancienne à la plus récente)
+```sql
 select * from deliveries
 inner join couriers
 on couriers.id = deliveries.courier_id
 order by delivery_date asc;
+```
 
--- Afficher les 10 livraisons les plus chères
+### Afficher les 10 livraisons les plus chères
+```sql
 select * from deliveries
 inner join couriers
 on couriers.id = deliveries.courier_id
 order by amount desc
 limit 10;
+```
 
--- Compter le nombre de livraisons effectuées
+### Compter le nombre de livraisons effectuées
+```sql
 select status, count(*)
 from deliveries
 inner join couriers
 on couriers.id = deliveries.courier_id
 where status = 'delivered';
+```
 
--- Compter le nombre de livraisons en attente
+### Compter le nombre de livraisons en attente
+```sql
 select status, count(*)
 from deliveries
 inner join couriers
 on couriers.id = deliveries.courier_id
 where status = 'pending';
+```
 
--- Calculer le montant moyen des livraisons effectuées
+### Calculer le montant moyen des livraisons effectuées
+```sql
 select status, avg(amount)
 from deliveries
 inner join couriers
 on couriers.id = deliveries.courier_id
 where status = 'delivered';
+```
 
--- Afficher la livraison ayant le montant le plus bas
+### Afficher la livraison ayant le montant le plus bas
+```sql
 select deliveries.order_redference, amount
 from deliveries
 inner join couriers
@@ -169,8 +211,10 @@ where amount = (
     select min(amount)
     from deliveries
 );
+```
 
--- Afficher la livraison ayant le montant le plus élevé
+### Afficher la livraison ayant le montant le plus élevé
+```sql
 select order_redference, amount
 from deliveries
 inner join couriers
@@ -179,19 +223,22 @@ where amount = (
     select max(amount)
     from deliveries
 );
+```
 
--- Compter les livraisons effectuées entre deux dates
+### Compter les livraisons effectuées entre deux dates
+```sql
 select deliveries.status, count(*)
 from deliveries
 inner join couriers
 on couriers.id = deliveries.courier_id
 where status = 'delivered'
   and delivery_date between '2026-01-05' and '2026-02-22';
+```
 
--- Montant total des livraisons en attente
+### Montant total des livraisons en attente
+```sql
 select status, sum(amount)
 from deliveries
 where status = 'pending';
-
-
+```
 ![Diagramme BDD](./Pasted%20image.png)
